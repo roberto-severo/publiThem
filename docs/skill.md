@@ -13,6 +13,16 @@ Sem ela, o Claude ainda entende o pedido, mas pode fazer cada publicação de um
 
 A pasta precisa se chamar exatamente `publicador`, o mesmo nome do campo `name:` no começo do `SKILL.md`. Se os dois forem diferentes, o Claude recusa o envio.
 
+## Como a skill foi criada (30/12/2026)
+
+1. Numa conversa com o Claude, o Roberto descreveu o fluxo: a página monta o pedido, e o Claude escreve, desenha e publica pelo Chrome.
+2. O Claude escreveu o `SKILL.md` e o guardou neste repositório (`skill/publicador/`).
+3. O Claude mostrou na conversa um cartão de proposta de skill com o mesmo texto.
+4. O Roberto salvou pelo cartão. A "organização" da conta é ele mesmo, então a permissão é dele.
+5. A skill passou a aparecer como "publicador" na lista de skills do Claude.
+
+Para criar outra skill do mesmo jeito: descreva o processo ao Claude, peça "crie uma skill para isso" e salve pelo cartão que ele mostrar. Peça também que o texto seja guardado no GitHub, para ter versão e histórico.
+
 ## Como instalar no Claude
 
 Há duas formas. Use uma delas, uma vez só.

@@ -4,6 +4,7 @@
 - Sem chaves de API nem senhas. A página monta o pedido e abre o Claude; o Claude escreve, desenha e publica pelo Claude in Chrome.
 - Imagens desenhadas pelo próprio Claude (SVG convertido em JPEG), sem OpenAI.
 - Os arquivos PHP da 0.1 viraram páginas 404 no servidor, e a pasta `publi-data/` pode ser apagada.
+- Skill "publicador" criada e salva na conta do Claude pelo cartão de proposta.
 
 ## 0.1 (30/12/2026)
 Aplicativo PHP com chaves de API (Anthropic e OpenAI) e senhas de aplicativo do WordPress. Substituído pela 0.2 no mesmo dia, sem uso real.
