@@ -1,0 +1,32 @@
+:root { --navy: #0F2A4A; --laranja: #F26B1D; --laranja-texto: #B4470C; --fundo: #F4F1EC; --linha: #D9D3C9; --suave: #4A5A6E; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--fundo); color: var(--navy); font: 16px/1.55 Inter, Arial, sans-serif; }
+h1, h2, .principal, .marca { font-family: "Space Grotesk", Arial, sans-serif; }
+h1 { font-size: 36px; line-height: 1.1; }
+h2 { font-size: 22px; margin-top: 0; }
+a { color: var(--laranja-texto); overflow-wrap: anywhere; }
+header { background: #fff; border-bottom: 1px solid var(--linha); padding: 16px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+.marca { display: flex; gap: 12px; align-items: center; text-decoration: none; color: var(--navy); line-height: 1.1; }
+.marca b { display: block; font-size: 24px; letter-spacing: -0.5px; }
+.marca i { display: block; font-style: normal; font-weight: 500; font-size: 10px; letter-spacing: 3px; }
+nav { display: flex; gap: 24px; align-items: center; }
+nav form { margin: 0; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+section { background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--suave); }
+input:not([type=checkbox]), select { font: inherit; color: var(--navy); background: #fff; border: 1px solid var(--linha); border-radius: 6px; min-height: 44px; padding: 8px; max-width: 100%; }
+input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--navy); }
+.coluna { display: flex; flex-direction: column; gap: 16px; max-width: 420px; }
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.linha { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 16px 0; border-top: 1px solid var(--linha); }
+.linha .site { flex: 1 1 280px; flex-direction: row; align-items: center; gap: 16px; font-size: 16px; color: var(--navy); }
+.site small { display: block; color: var(--suave); }
+.marcar { flex-direction: row; align-items: center; gap: 8px; min-height: 44px; }
+.principal { background: var(--laranja); color: var(--navy); border: 0; border-radius: 6px; min-height: 48px; padding: 0 40px; font-size: 18px; font-weight: 700; cursor: pointer; }
+.principal:disabled { opacity: .5; cursor: default; }
+.link { background: none; border: 0; padding: 0; font: inherit; color: var(--laranja-texto); text-decoration: underline; cursor: pointer; min-height: 44px; }
+.erro, .aviso { padding: 16px; border-radius: 6px; border: 2px solid var(--laranja); background: #fff; }
+.aviso { border-color: var(--navy); }
+.nota, footer { color: var(--suave); font-size: 14px; }
+footer { text-align: center; padding: 24px; }
