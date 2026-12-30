@@ -26,6 +26,9 @@ No podcast vai só o texto, sem áudio.
 
 - Monte uma lista de tarefas: uma por site, mais "conferir links".
 - Carregue as ferramentas do Claude in Chrome numa única busca de ferramentas. Sem elas, diga que o Chrome não está conectado e pare antes de escrever qualquer coisa.
+- Crie a pasta de trabalho `publicador/AAAAMMDD-<slug-do-título>/` no espaço de trabalho, com uma subpasta por site (`severidades`, `podcast`, `jabuticaba`, `opengroup`). Salve ali `original.md` com o texto do pedido.
+
+Tudo o que for escrito ou desenhado vai para esses arquivos, e a publicação lê deles. Assim nada se perde se um passo falhar.
 
 ## 2. Escrever cada versão
 
@@ -34,6 +37,7 @@ No podcast vai só o texto, sem áudio.
 - **Regras de escrita do Roberto:** "o The Open Group", sempre no masculino. Linux é o kernel, nunca "sistema operacional".
 - **Inglês, se pedido:** traduza a versão daquele site, mantendo o tom.
 - **Posição das imagens:** a primeira entra depois do 1º ou do 2º parágrafo; a segunda, um ou dois parágrafos depois.
+- **Arquivos, na pasta do site:** `pt.md` e, se houver inglês, `en.md`, cada um com o título na primeira linha (`# título`) e as marcas `[[IMG1]]` e `[[IMG2]]` nas posições escolhidas.
 
 ## 3. Desenhar as imagens
 
@@ -42,7 +46,7 @@ São três por site: a capa e duas no texto. Cada uma combina com o assunto e co
 - Desenhe em SVG com `viewBox="0 0 1600 900"`, com ilustração editorial de cores chapadas.
 - Nada de texto, letras, logotipos, pessoas reais, personagens ou marcas.
 - Nada de `<script>`, `<foreignObject>`, imagens externas ou fontes externas.
-- Salve no espaço de trabalho e converta para PNG (rsvg-convert, cairosvg ou Playwright) para olhar. Refaça o que estiver feio, confuso ou cortado.
+- Salve como `capa.svg`, `img1.svg` e `img2.svg` na pasta do site, com os textos alternativos em `alt.txt` (uma linha por imagem). Converta para PNG (rsvg-convert, cairosvg ou Playwright) para olhar. Refaça o que estiver feio, confuso ou cortado.
 - Escreva para cada imagem um texto alternativo curto, em português.
 
 ## 4. Publicar, um site por vez
@@ -51,17 +55,20 @@ São três por site: a capa e duas no texto. Cada uma combina com o assunto e co
    - Se aparecer a tela de login, use a ferramenta de login do navegador quando houver; senão, peça ao Roberto para entrar.
    - Nunca digite senha.
 2. **Imagens:** com a ferramenta de JavaScript, na página do editor, para cada imagem:
-   - desenhe o SVG (passado como texto) num canvas de 1600×900;
+   - leia o SVG da pasta do site e passe o texto no código;
+   - desenhe o SVG num canvas de 1600×900;
    - gere um JPEG (`toBlob`, qualidade 0.88);
    - envie com `wp.apiFetch({ path: '/wp/v2/media', method: 'POST', body: formData })`, com o arquivo e o campo `alt_text`;
-   - guarde `id` e `source_url`.
-3. **Conteúdo:** converta o Markdown em HTML simples (parágrafos, títulos `h2`/`h3`, listas, citações, links, negrito, itálico). Coloque `<figure class="wp-block-image"><img src="…" alt="…"></figure>` nas duas posições escolhidas.
+   - guarde `id` e `source_url` em `publicado.json`, na pasta do site.
+3. **Conteúdo:** converta `pt.md` (e `en.md`) em HTML simples (parágrafos, títulos `h2`/`h3`, listas, citações, links, negrito, itálico). Troque `[[IMG1]]` e `[[IMG2]]` por `<figure class="wp-block-image"><img src="…" alt="…"></figure>`.
 4. **Post:** crie com `wp.apiFetch({ path: '/wp/v2/posts', method: 'POST', data: { title, content, status, featured_media } })`.
    - `status` é `draft` se o pedido diz rascunho, senão `publish`.
    - `featured_media` é a capa.
 5. **Inglês no mesmo post:** depois do português, `<hr>`, `<h2 lang="en">título</h2>` e o texto dentro de `<div lang="en">`, sem repetir as imagens.
 6. **Inglês em outro post:** um segundo post, com a mesma capa e as mesmas duas imagens.
-7. Guarde o `link` de cada post.
+7. Guarde o `link` de cada post em `publicado.json`.
+
+Se a conversa for retomada depois de uma falha, leia os `publicado.json`: não envie de novo imagens nem posts que já estão lá.
 
 Se um site falhar, siga com os outros e explique o erro no fim. Não tente o mesmo passo mais de duas vezes.
 
