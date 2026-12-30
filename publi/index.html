@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Publicador — Fábrica de Serviços</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="estilo.css?v=0.2">
+</head>
+<body>
+<header>
+  <a class="marca" href="./"><img src="logo.svg" alt="" width="48" height="48"><span><b>FÁBRICA</b><i>DE SERVIÇOS</i></span></a>
+  <span class="sobre">PUBLICADOR</span>
+</header>
+<main>
+  <h1>Um texto, vários sites</h1>
+  <form id="publicar">
+    <section>
+      <h2>1. Seu texto</h2>
+      <label>Arquivo .md<input type="file" id="arquivo" accept=".md,.markdown,text/markdown" required></label>
+    </section>
+    <section>
+      <h2>2. Onde publicar, em que tom e em que idioma</h2>
+      <div id="sites"></div>
+    </section>
+    <label class="marcar"><input type="checkbox" id="rascunho"> Criar como rascunho (para testar sem ir ao ar)</label>
+    <p><button class="principal">Publique</button></p>
+  </form>
+  <section id="pronto" hidden aria-live="polite">
+    <h2>Abri o Claude em outra aba</h2>
+    <p id="instrucao"></p>
+    <p class="nota">Use o Claude com o Claude in Chrome conectado e entre nos quatro painéis do WordPress no Chrome. Ele escreve cada versão, desenha as imagens, publica e devolve os links.</p>
+    <p><a class="link" id="app" href="claude://claude.ai/new">Prefiro abrir no app do Claude</a> · <button type="button" class="link" id="copiar">Copiar o pedido de novo</button></p>
+    <details><summary>Ver o pedido</summary><pre id="pedido"></pre></details>
+  </section>
+  <p id="erro" class="erro" role="alert" hidden></p>
+</main>
+<footer>Publicador 0.2 · Fábrica de Serviços</footer>
+<script src="app.js?v=0.2"></script>
+</body>
+</html>

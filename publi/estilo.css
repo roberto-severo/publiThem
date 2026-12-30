@@ -30,3 +30,7 @@ input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--navy); }
 .aviso { border-color: var(--navy); }
 .nota, footer { color: var(--suave); font-size: 14px; }
 footer { text-align: center; padding: 24px; }
+.sobre { font-family: "Space Grotesk", Arial, sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 3px; }
+.botao { display: inline-flex; align-items: center; text-decoration: none; margin-right: 16px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--fundo); border-radius: 6px; padding: 16px; font-size: 13px; max-height: 420px; overflow: auto; }
+summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }

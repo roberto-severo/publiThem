@@ -1,8 +1,6 @@
 Options -Indexes
-DirectoryIndex index.php
+DirectoryIndex index.html
 RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
-<Files "lib.php">
-  Require all denied
-</Files>
+RewriteRule \.php$ - [R=404,L]

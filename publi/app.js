@@ -1,82 +1,104 @@
-const csrf = document.querySelector('meta[name=csrf]').content;
+const VERSAO = '0.2';
+const TONS = ['original', 'cômico', 'profissional', 'sério', 'despojado', 'ácido', 'irônico'];
+const SITES = [
+  { id: 'severidades', nome: 'Blog Severidades', url: 'https://rsevero.com/blog', tom: 'irônico' },
+  { id: 'podcast', nome: 'Podcast pessoal', url: 'https://rsevero.com/podcast', tom: 'despojado' },
+  { id: 'jabuticaba', nome: 'Blog do Jabuticaba Linux', url: 'https://blog.jabuticabalinux.com.br', tom: 'cômico' },
+  { id: 'opengroup', nome: 'Blog do The Open Group', url: 'https://opengroup.com.br/blog', tom: 'profissional' },
+];
 const $ = (s, el = document) => el.querySelector(s);
 
-async function api(dados) {
-  const r = await fetch('api.php', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF': csrf }, body: JSON.stringify(dados) });
-  let j;
-  try { j = await r.json(); } catch { throw new Error('O servidor não respondeu como esperado (erro ' + r.status + ').'); }
-  if (!r.ok) throw new Error(j.erro || 'Erro ' + r.status);
-  return j;
-}
-
-document.querySelectorAll('.testar').forEach(b => b.addEventListener('click', async () => {
-  const out = b.nextElementSibling;
-  out.textContent = 'Testando…';
-  try { const j = await api({ acao: 'testar', site: b.dataset.site }); out.textContent = 'Acesso ok: ' + j.nome; }
-  catch (e) { out.textContent = e.message; }
-}));
-
-const form = $('#publicar');
-if (form) {
-  form.querySelectorAll('.linha').forEach(l => $('.en', l).addEventListener('change', e => { $('.modo', l).disabled = !e.target.checked; }));
-  let job, passos, i;
-
-  async function rodar() {
-    $('#repetir').hidden = true;
-    $('#estado').textContent = 'Publicando';
-    try {
-      for (; i < passos.length; i++) {
-        const p = passos[i];
-        const nome = form.querySelector('.linha[data-site="' + p.site + '"]').dataset.nome;
-        $('#detalhe').textContent = `${i + 1} de ${passos.length} · ${nome}: ${p.rotulo}…`;
-        const r = await api({ acao: 'passo', job, site: p.site, passo: p.passo });
-        if (r.link) {
-          const li = document.createElement('li');
-          const a = document.createElement('a');
-          a.href = a.textContent = r.link;
-          a.target = '_blank';
-          a.rel = 'noopener';
-          li.append(nome + (p.passo === 'post:en' ? ' (inglês)' : '') + ': ', a);
-          $('#links').append(li);
-          $('#copiar').hidden = false;
-        }
-      }
-      $('#estado').textContent = $('#rascunho').checked ? 'Rascunhos criados' : 'Tudo publicado';
-      $('#detalhe').textContent = '';
-    } catch (e) {
-      $('#estado').textContent = 'Parou antes de terminar';
-      $('#detalhe').textContent = e.message;
-      $('#repetir').hidden = false;
-    }
+function el(tag, attrs = {}, ...filhos) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') n.className = v;
+    else if (typeof v === 'boolean') n[k] = v;
+    else n.setAttribute(k, v);
   }
-
-  form.addEventListener('submit', async ev => {
-    ev.preventDefault();
-    const sites = [...form.querySelectorAll('.linha')].filter(l => $('.on', l).checked)
-      .map(l => ({ id: l.dataset.site, tom: $('.tom', l).value, en: $('.en', l).checked, modo: $('.modo', l).value }));
-    const arq = $('#arquivo').files[0];
-    const botao = $('.principal', form);
-    botao.disabled = true;
-    $('#andamento').hidden = false;
-    $('#links').replaceChildren();
-    $('#copiar').hidden = true;
-    $('#estado').textContent = 'Conferindo os acessos';
-    $('#detalhe').textContent = '';
-    try {
-      const r = await api({ acao: 'criar', md: await arq.text(), arquivo: arq.name.replace(/\.[^.]+$/, ''), sites, rascunho: $('#rascunho').checked });
-      job = r.job; passos = r.passos; i = 0;
-      await rodar();
-      if (i < passos.length) return;
-    } catch (e) {
-      $('#estado').textContent = 'Não comecei';
-      $('#detalhe').textContent = e.message;
-    }
-    botao.disabled = false;
-  });
-
-  $('#repetir').addEventListener('click', async () => { await rodar(); if (i >= passos.length) $('.principal', form).disabled = false; });
-  $('#copiar').addEventListener('click', async () => {
-    await navigator.clipboard.writeText([...document.querySelectorAll('#links a')].map(a => a.href).join('\n'));
-    $('#copiar').textContent = 'Copiado';
-  });
+  n.append(...filhos);
+  return n;
 }
+
+const lista = $('#sites');
+for (const s of SITES) {
+  const tom = el('select', { class: 'tom' }, ...TONS.map(t => el('option', { value: t, selected: t === s.tom }, t)));
+  const modo = el('select', { class: 'modo', disabled: true },
+    el('option', { value: 'mesmo' }, 'No mesmo post'), el('option', { value: 'separado' }, 'Em outro post'));
+  const en = el('input', { type: 'checkbox', class: 'en' });
+  en.addEventListener('change', () => { modo.disabled = !en.checked; });
+  lista.append(el('div', { class: 'linha', 'data-site': s.id },
+    el('label', { class: 'site' }, el('input', { type: 'checkbox', class: 'on' }),
+      el('span', {}, el('b', {}, s.nome), el('small', {}, s.url.replace('https://', '')))),
+    el('label', {}, 'Tom', tom),
+    el('label', { class: 'marcar' }, en, ' Versão em inglês'),
+    el('label', {}, 'Onde vai o inglês', modo)));
+}
+
+function erro(msg) { $('#erro').textContent = msg; $('#erro').hidden = !msg; }
+
+const LIMITE_LINK = 12000; // o Claude corta textos longos no endereço
+let md = '', nomeArq = '';
+
+$('#arquivo').addEventListener('change', async () => {
+  erro('');
+  const arq = $('#arquivo').files[0];
+  md = ''; nomeArq = arq ? arq.name : '';
+  if (!arq) return;
+  if (arq.size > 300000) return erro('O arquivo passa de 300 KB.');
+  md = (await arq.text()).replace(/\r\n?/g, '\n').trim();
+  if (!md) erro('O arquivo está vazio.');
+});
+
+function copiar(texto) {
+  return navigator.clipboard.writeText(texto).then(() => true, () => false);
+}
+
+function montarPedido() {
+  const escolhidos = [...lista.querySelectorAll('.linha')].filter(l => $('.on', l).checked);
+  if (!md) throw new Error('Escolha o arquivo .md.');
+  if (!escolhidos.length) throw new Error('Marque pelo menos um site.');
+  const linhas = escolhidos.map(l => {
+    const s = SITES.find(x => x.id === l.dataset.site);
+    const en = $('.en', l).checked ? ($('.modo', l).value === 'separado' ? 'sim, em outro post' : 'sim, no mesmo post') : 'não';
+    return `- ${s.nome} | ${s.url} | tom: ${$('.tom', l).value} | inglês: ${en}`;
+  });
+  return [
+    `PUBLICADOR ${VERSAO} — pedido de publicação`,
+    'Use a skill "publicador" para executar este pedido.',
+    '',
+    `Arquivo: ${nomeArq}`,
+    `Criar como rascunho: ${$('#rascunho').checked ? 'sim' : 'não'}`,
+    'Sites:',
+    ...linhas,
+    '',
+    '===== TEXTO ORIGINAL (Markdown) =====',
+    md,
+    '===== FIM DO TEXTO =====',
+  ].join('\n');
+}
+
+function link(base, pedido) {
+  return pedido.length <= LIMITE_LINK ? `${base}?q=${encodeURIComponent(pedido)}` : base;
+}
+
+$('#publicar').addEventListener('submit', ev => {
+  ev.preventDefault();
+  erro('');
+  let pedido;
+  try { pedido = montarPedido(); } catch (e) { return erro(e.message); }
+  const curto = pedido.length <= LIMITE_LINK;
+  // Abre a aba já no clique, para o navegador não bloquear.
+  window.open(link('https://claude.ai/new', pedido), '_blank', 'noopener');
+  copiar(pedido);
+  $('#pedido').textContent = pedido;
+  $('#app').href = link('claude://claude.ai/new', pedido);
+  $('#pronto h2').textContent = 'Abri o Claude em outra aba';
+  $('#instrucao').textContent = curto
+    ? 'O pedido já está na caixa de mensagem: confira e envie. Se a caixa vier vazia, cole com Ctrl+V (ou Cmd+V): o pedido também foi copiado.'
+    : 'O texto é longo demais para ir pelo endereço. Na aba do Claude, cole com Ctrl+V (ou Cmd+V): o pedido foi copiado.';
+  $('#pronto').hidden = false;
+});
+
+$('#copiar').addEventListener('click', async () => {
+  $('#copiar').textContent = (await copiar($('#pedido').textContent)) ? 'Copiado' : 'Não consegui copiar: use o texto abaixo';
+});

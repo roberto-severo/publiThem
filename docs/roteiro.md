@@ -1,18 +1,23 @@
 # Histórico, decisões e próximos passos
 
+## 0.2 (30/12/2026)
+- Sem chaves de API nem senhas. A página monta o pedido e abre o Claude; o Claude escreve, desenha e publica pelo Claude in Chrome.
+- Imagens desenhadas pelo próprio Claude (SVG convertido em JPEG), sem OpenAI.
+- Os arquivos PHP da 0.1 viraram páginas 404 no servidor, e a pasta `publi-data/` pode ser apagada.
+
 ## 0.1 (30/12/2026)
-Primeira versão: quatro blogs, sete tons, inglês no mesmo post ou separado, capa e duas imagens, rascunho opcional. Testada só com serviços simulados.
+Aplicativo PHP com chaves de API (Anthropic e OpenAI) e senhas de aplicativo do WordPress. Substituído pela 0.2 no mesmo dia, sem uso real.
 
 ## Decisões
+- Usar o Claude, não a OpenAI.
+- Publicar pelo caminho normal: painel de administrador de cada WordPress, no Chrome. Nada pela hospedagem.
 - Publicação direta, sem tela de revisão; o rascunho é opcional.
 - Podcast recebe só o texto, por enquanto.
 - Blog do Jabuticaba Linux em `blog.jabuticabalinux.com.br`.
 - No post com os dois idiomas, as imagens aparecem só na parte em português.
-- PHP sem dependências, para rodar em hospedagem compartilhada.
 
 ## Ideias (ainda não decididas)
 - Áudio do episódio para o podcast
 - Login pelo Aut2X
-- Retomar uma publicação depois de recarregar a página
 - Revisar e editar antes de publicar
 - Cadastrar sites e tons pela tela
