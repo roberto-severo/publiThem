@@ -38,11 +38,10 @@ Nunca escreva usuário ou senha no chat: o que vai no chat fica gravado na conve
    - **Versão em inglês:** marque para ter a tradução.
    - **Onde vai o inglês:** no mesmo post, abaixo do português, ou em outro post.
 3. Opcional: **Criar como rascunho**, para testar sem ir ao ar.
-4. Clique em **Publique**. Abre uma aba do Claude com o pedido na caixa de mensagem.
-   - Confira e envie.
+4. Clique em **Publique**. Abre uma aba do Claude com o pedido, que costuma ser enviado sozinho. Se ele ainda estiver na caixa de mensagem, envie.
    - Se a caixa vier vazia, cole com Ctrl+V (Cmd+V no Mac): o pedido também vai para a área de transferência.
    - Textos com mais de 12.000 caracteres não cabem no endereço: nesse caso, cole sempre.
-   - **Prefiro abrir no app do Claude** abre o pedido no aplicativo do computador.
+   - **Abra no app do Claude** abre o pedido no aplicativo do computador.
 5. Aguarde. O Claude trabalha um site por vez e responde com os links.
 
 ## O que sai em cada site
