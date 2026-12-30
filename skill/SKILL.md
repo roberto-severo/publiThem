@@ -1,6 +1,6 @@
 ---
 name: publicador
-description: Executa um "pedido de publicação" do Publicador (rsevero.com/publi). Reescreve o .md no tom de cada site, traduz se pedido, desenha as imagens e publica nos WordPress do Roberto pelo Claude in Chrome. Use quando a mensagem começar com "PUBLICADOR" e "pedido de publicação".
+description: Executa um pedido de publicação do Publicador (rsevero.com/publi): reescreve o .md no tom de cada site, desenha as imagens e publica nos WordPress do Roberto pelo Claude in Chrome.
 ---
 
 # Publicador
@@ -46,8 +46,8 @@ São três por site: a capa e duas no texto. Cada uma combina com o assunto e co
 - Desenhe em SVG com `viewBox="0 0 1600 900"`, com ilustração editorial de cores chapadas.
 - Nada de texto, letras, logotipos, pessoas reais, personagens ou marcas.
 - Nada de `<script>`, `<foreignObject>`, imagens externas ou fontes externas.
-- Salve como `capa.svg`, `img1.svg` e `img2.svg` na pasta do site, com os textos alternativos em `alt.txt` (uma linha por imagem). Converta para PNG (rsvg-convert, cairosvg ou Playwright) para olhar. Refaça o que estiver feio, confuso ou cortado.
-- Escreva para cada imagem um texto alternativo curto, em português.
+- Salve como `capa.svg`, `img1.svg` e `img2.svg` na pasta do site, com um texto alternativo curto, em português, para cada uma em `alt.txt` (uma linha por imagem).
+- Converta para PNG (rsvg-convert, cairosvg ou Playwright) para olhar. Refaça o que estiver feio, confuso ou cortado.
 
 ## 4. Publicar, um site por vez
 
