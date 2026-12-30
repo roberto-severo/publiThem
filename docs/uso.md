@@ -24,7 +24,9 @@ No mesmo Chrome, entre como administrador e marque "Lembrar-me":
 - https://blog.jabuticabalinux.com.br/wp-admin (Blog do Jabuticaba Linux)
 - https://opengroup.com.br/blog/wp-admin (Blog do The Open Group)
 
-O Claude não digita senhas. Se a sessão expirar, ele avisa, e você entra de novo.
+Se você não estiver logado, tudo bem: no começo de cada conversa de publicação, o Claude abre o painel de cada site marcado e, onde pedir login, mostra um cartão em que você digita usuário e senha. Eles vão direto para a página do WordPress; o Claude não os vê. Sem o cartão, você entra na própria aba do Chrome.
+
+Nunca escreva usuário ou senha no chat: o que vai no chat fica gravado na conversa.
 
 ## Publicar
 
@@ -57,7 +59,7 @@ O Claude não digita senhas. Se a sessão expirar, ele avisa, e você entra de n
 - Se um site falhar, o Claude segue com os outros e explica o erro no fim.
 - Se você pedir na mesma conversa para tentar de novo, ele lê o `publicado.json` de cada site e não repete o que já saiu.
 - Antes de criar um post, ele procura um com o mesmo título no site e pergunta, para não duplicar.
-- Se aparecer tela de login no WordPress, entre você mesmo.
+- Se a sessão do WordPress expirar no meio, o Claude pede o login de novo, do mesmo jeito.
 - Se o Claude não seguir os passos da skill, peça "Use a skill publicador".
 
 ## Primeiro teste recomendado

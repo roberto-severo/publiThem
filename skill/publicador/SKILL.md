@@ -26,6 +26,10 @@ No podcast vai só o texto, sem áudio.
 
 - Monte uma lista de tarefas: uma por site, mais "conferir links".
 - Carregue as ferramentas do Claude in Chrome numa única busca de ferramentas. Sem elas, diga que o Chrome não está conectado e pare antes de escrever qualquer coisa.
+- **Logins, antes de tudo:** abra no Chrome o painel de cada site marcado. Onde aparecer a tela de login, peça o login ao Roberto, de uma vez, no começo da sessão:
+  - use a ferramenta de login do navegador, que mostra um cartão onde ele digita usuário e senha direto na página;
+  - sem essa ferramenta, peça que ele entre na própria aba do Chrome e avise quando terminar.
+  - Nunca peça usuário ou senha no chat e nunca digite senha. Se ele mandar uma senha no chat, peça que não faça isso, sem repeti-la.
 - Crie a pasta de trabalho `publicador/AAAAMMDD-<slug-do-título>/` no espaço de trabalho, com uma subpasta por site (`severidades`, `podcast`, `jabuticaba`, `opengroup`). Salve ali `original.md` com o texto do pedido.
 
 Tudo o que for escrito ou desenhado vai para esses arquivos, e a publicação lê deles. Assim nada se perde se um passo falhar.
@@ -52,8 +56,7 @@ São três por site: a capa e duas no texto. Cada uma combina com o assunto e co
 ## 4. Publicar, um site por vez
 
 1. Abra `<painel>/post-new.php` numa aba nova do Chrome.
-   - Se aparecer a tela de login, use a ferramenta de login do navegador quando houver; senão, peça ao Roberto para entrar.
-   - Nunca digite senha.
+   - Se a sessão tiver expirado e aparecer a tela de login, faça como no passo 1.
 2. **Imagens:** com a ferramenta de JavaScript, na página do editor, para cada imagem:
    - leia o SVG da pasta do site e passe o texto no código;
    - desenhe o SVG num canvas de 1600×900;
