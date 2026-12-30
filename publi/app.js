@@ -1,4 +1,4 @@
-const VERSAO = '0.2.1';
+const VERSAO = '0.2.2';
 const TONS = ['original', 'cômico', 'profissional', 'sério', 'despojado', 'ácido', 'irônico'];
 const SITES = [
   { id: 'severidades', nome: 'Blog Severidades', url: 'https://rsevero.com/blog', tom: 'irônico' },
@@ -92,8 +92,9 @@ $('#publicar').addEventListener('submit', ev => {
   $('#pedido').textContent = pedido;
   $('#app').href = link('claude://claude.ai/new', pedido);
   const colar = /Mac|iPhone|iPad/.test(navigator.platform) ? 'Cmd+V' : 'Ctrl+V';
+  $('#pronto h2').textContent = curto ? 'Pedido aberto no Claude' : 'Falta colar o pedido no Claude';
   $('#envio').textContent = curto
-    ? 'Confira o pedido, que já está escrito na mensagem, e envie.'
+    ? 'O pedido costuma ser enviado sozinho. Se ele ainda estiver na caixa de mensagem, clique em enviar.'
     : `Cole o pedido com ${colar} e envie. Ele já foi copiado; é longo demais para ir preenchido.`;
   const nomes = [...lista.querySelectorAll('.linha')].filter(l => $('.on', l).checked)
     .map(l => SITES.find(x => x.id === l.dataset.site).nome);
