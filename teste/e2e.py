@@ -26,6 +26,7 @@ def api(d, token):
         return e.code, json.load(e)
 
 try:
+    h = get()
     assert 'Primeiro acesso' in h
     token = re.search(r'name="csrf" content="(\w+)"', h).group(1)
     assert api({'acao': 'criar'}, token)[0] == 403, 'api sem login'
