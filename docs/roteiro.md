@@ -1,5 +1,9 @@
 # Histórico, decisões e próximos passos
 
+## 0.2.1 (30/12/2026)
+- Tela depois do "Publique" reescrita em três passos, com os sites escolhidos e a indicação de rascunho.
+- O pedido é copiado antes de abrir a aba do Claude, porque depois a página perde o foco e a cópia podia falhar.
+
 ## 0.2 (30/12/2026)
 - Sem chaves de API nem senhas. A página monta o pedido e abre o Claude; o Claude escreve, desenha e publica pelo Claude in Chrome.
 - Imagens desenhadas pelo próprio Claude (SVG convertido em JPEG), sem OpenAI.

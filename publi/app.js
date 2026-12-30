@@ -1,4 +1,4 @@
-const VERSAO = '0.2';
+const VERSAO = '0.2.1';
 const TONS = ['original', 'cômico', 'profissional', 'sério', 'despojado', 'ácido', 'irônico'];
 const SITES = [
   { id: 'severidades', nome: 'Blog Severidades', url: 'https://rsevero.com/blog', tom: 'irônico' },
@@ -87,18 +87,24 @@ $('#publicar').addEventListener('submit', ev => {
   let pedido;
   try { pedido = montarPedido(); } catch (e) { return erro(e.message); }
   const curto = pedido.length <= LIMITE_LINK;
-  // Abre a aba já no clique, para o navegador não bloquear.
+  copiar(pedido); // antes de abrir a aba: depois, esta página perde o foco e o navegador recusa a cópia
   window.open(link('https://claude.ai/new', pedido), '_blank', 'noopener');
-  copiar(pedido);
   $('#pedido').textContent = pedido;
   $('#app').href = link('claude://claude.ai/new', pedido);
-  $('#pronto h2').textContent = 'Abri o Claude em outra aba';
-  $('#instrucao').textContent = curto
-    ? 'O pedido já está na caixa de mensagem: confira e envie. Se a caixa vier vazia, cole com Ctrl+V (ou Cmd+V): o pedido também foi copiado.'
-    : 'O texto é longo demais para ir pelo endereço. Na aba do Claude, cole com Ctrl+V (ou Cmd+V): o pedido foi copiado.';
+  const colar = /Mac|iPhone|iPad/.test(navigator.platform) ? 'Cmd+V' : 'Ctrl+V';
+  $('#envio').textContent = curto
+    ? 'Confira o pedido, que já está escrito na mensagem, e envie.'
+    : `Cole o pedido com ${colar} e envie. Ele já foi copiado; é longo demais para ir preenchido.`;
+  const nomes = [...lista.querySelectorAll('.linha')].filter(l => $('.on', l).checked)
+    .map(l => SITES.find(x => x.id === l.dataset.site).nome);
+  const onde = new Intl.ListFormat('pt-BR').format(nomes);
+  const fazer = $('#rascunho').checked ? 'salvar os rascunhos em' : 'publicar em';
+  $('#resultado').textContent = `Aguarde os links na conversa. O Claude vai escrever os textos, desenhar as imagens e ${fazer}: ${onde}.`;
+  $('#copiar').textContent = 'Copie o pedido';
   $('#pronto').hidden = false;
+  $('#pronto').scrollIntoView({ block: 'nearest' });
 });
 
 $('#copiar').addEventListener('click', async () => {
-  $('#copiar').textContent = (await copiar($('#pedido').textContent)) ? 'Copiado' : 'Não consegui copiar: use o texto abaixo';
+  $('#copiar').textContent = (await copiar($('#pedido').textContent)) ? 'Pedido copiado' : 'Não consegui copiar: use "Ver o pedido", abaixo,';
 });

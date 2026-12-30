@@ -34,3 +34,6 @@ footer { text-align: center; padding: 24px; }
 .botao { display: inline-flex; align-items: center; text-decoration: none; margin-right: 16px; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--fundo); border-radius: 6px; padding: 16px; font-size: 13px; max-height: 420px; overflow: auto; }
 summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+
+.passos { padding-left: 24px; }
+.passos li { margin-bottom: 8px; }

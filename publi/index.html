@@ -7,7 +7,7 @@
 <title>Publicador — Fábrica de Serviços</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
-<link rel="stylesheet" href="estilo.css?v=0.2">
+<link rel="stylesheet" href="estilo.css?v=0.2.1">
 </head>
 <body>
 <header>
@@ -29,15 +29,20 @@
     <p><button class="principal">Publique</button></p>
   </form>
   <section id="pronto" hidden aria-live="polite">
-    <h2>Abri o Claude em outra aba</h2>
-    <p id="instrucao"></p>
-    <p class="nota">Use o Claude com o Claude in Chrome conectado e entre nos quatro painéis do WordPress no Chrome. Ele escreve cada versão, desenha as imagens, publica e devolve os links.</p>
-    <p><a class="link" id="app" href="claude://claude.ai/new">Prefiro abrir no app do Claude</a> · <button type="button" class="link" id="copiar">Copiar o pedido de novo</button></p>
+    <h2>Falta só enviar o pedido</h2>
+    <ol class="passos">
+      <li>Vá para a aba do Claude que acabou de abrir.</li>
+      <li id="envio"></li>
+      <li id="resultado"></li>
+    </ol>
+    <p class="nota">Deixe o Chrome aberto, com a extensão Claude in Chrome ligada. Se algum site pedir login, o Claude avisa você.</p>
+    <p>A aba não abriu? <a class="link" id="app" href="claude://claude.ai/new">Abra no app do Claude</a>.<br>
+    A mensagem veio vazia? <button type="button" class="link" id="copiar">Copie o pedido</button> e cole na conversa.</p>
     <details><summary>Ver o pedido</summary><pre id="pedido"></pre></details>
   </section>
   <p id="erro" class="erro" role="alert" hidden></p>
 </main>
-<footer>Publicador 0.2 · Fábrica de Serviços</footer>
-<script src="app.js?v=0.2"></script>
+<footer>Publicador 0.2.1 · Fábrica de Serviços</footer>
+<script src="app.js?v=0.2.1"></script>
 </body>
 </html>
